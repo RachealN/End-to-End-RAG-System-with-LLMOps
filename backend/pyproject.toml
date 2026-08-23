@@ -1,0 +1,26 @@
+[project]
+name="backend"
+version="0.1.0"
+description = "backend for ragnimals project"
+requires-python = ">=3.13"
+dependencies = [
+    "lancedb",
+    "pydantic-ai",
+    "fastapi",
+    "uvicorn",
+    "mlflow",
+    "cohere>=7.0.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = [
+    "constants",
+    "agents",
+    "api",
+    "data_models",
+    "middleware"
+]

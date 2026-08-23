@@ -1,0 +1,6 @@
+lancedb
+pydantic-ai
+fastapi
+uvicorn
+mlflow
+cohere>=7.0.9

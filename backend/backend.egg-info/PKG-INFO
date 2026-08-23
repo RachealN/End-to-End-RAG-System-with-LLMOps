@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: backend
+Version: 0.1.0
+Summary: backend for ragnimals project
+Requires-Python: >=3.13
+Requires-Dist: lancedb
+Requires-Dist: pydantic-ai
+Requires-Dist: fastapi
+Requires-Dist: uvicorn
+Requires-Dist: mlflow
+Requires-Dist: cohere>=7.0.9

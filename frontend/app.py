@@ -1,0 +1,38 @@
+import streamlit as st 
+import httpx
+import os 
+
+API_URL = os.getenv("API_URL", "http://localhost:8000")
+print("API URL:", API_URL)
+
+def layout():
+    st.markdown("# RAGnimals")
+    st.markdown("Ask a question about different animals")
+
+    text_input = st.text_input(label="ask a question")
+
+    if st.button("send") and text_input.strip() != "":
+
+        response = httpx.post(
+            f"{API_URL}/rag/query",
+            json={"prompt": text_input},
+            timeout=300
+        )
+        # data = response.json()
+        if response.status_code != 200:
+            st.error(f"Backend error {response.status_code}: {response.text}")
+            return
+
+        data = response.json()
+        st.markdown("## Question:")
+        st.markdown(text_input)
+        
+        st.markdown("## Answer:")
+        st.markdown(data["answer"])
+        
+        st.markdown("## Source:")
+        st.markdown(data["filepath"])
+
+
+if __name__ == "__main__":
+    layout()
